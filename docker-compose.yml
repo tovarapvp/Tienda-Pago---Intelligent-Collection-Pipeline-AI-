@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: tiendapago_collection_api
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - LLM_MODEL=${LLM_MODEL:-llama3}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-llama3}
+      - SIMULATE_FAILURES=${SIMULATE_FAILURES:-true}
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      # Si se usa Google como provider:
+      # - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+    restart: unless-stopped
